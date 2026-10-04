@@ -1,8 +1,8 @@
 name: QobuzProxy
-version: "1.7.6-ha4"
+version: "1.7.6-ha5"
 slug: qobuz_proxy
 description: Qobuz Connect speaker for DLNA renderers (Sonos, HEOS, upmpdcli, ...)
-url: https://github.com/5treamer/qobuz-proxy
+url: https://github.com/5treamer/QobuzProxy_HassiOS
 arch:
   - amd64
   - aarch64

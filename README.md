@@ -144,7 +144,7 @@ The device type values come from the `DeviceType` enum in [StreamCore32](https:/
 
 ### Home Assistant
 
-This repository is also a Home Assistant app (add-on) repository. In Home Assistant, go to **Settings → Apps → App store → ⋮ → Repositories**, add `https://github.com/5treamer/qobuz-proxy` and install **QobuzProxy**. Home Assistant builds the app on your device from the `main` branch; see [`ha-addon/DOCS.md`](ha-addon/DOCS.md).
+This repository is a private Home Assistant app (add-on) repository. Add `https://github.com/5treamer/QobuzProxy_HassiOS` in Home Assistant under **Settings → Apps → App store → ⋮ → Repositories** (a private repository needs a read-only access token in the URL) and install **QobuzProxy**. The app is self-contained: Home Assistant builds it from the `ha-addon/` folder of this repository; see [`ha-addon/DOCS.md`](ha-addon/DOCS.md).
 
 ### Network Requirements
 

@@ -1,3 +1,0 @@
-args:
-  # Branch, tag or commit of github.com/5treamer/qobuz-proxy to build.
-  QOBUZ_PROXY_REF: main

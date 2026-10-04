@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.6-ha5
+
+- Self-contained: the application source is part of the app folder, and the
+  dependencies are pinned with hashes. Home Assistant only needs this
+  repository (and PyPI) to build the app.
+
 ## 1.7.6-ha4
 
 Sums up everything the Home Assistant app adds to

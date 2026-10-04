@@ -1,5 +1,5 @@
 # Home Assistant app (add-on) repository. Add this repository's URL in
 # Settings → Apps (Add-ons) → App store → ⋮ → Repositories.
 name: QobuzProxy
-url: https://github.com/5treamer/qobuz-proxy
+url: https://github.com/5treamer/QobuzProxy_HassiOS
 maintainer: 5treamer

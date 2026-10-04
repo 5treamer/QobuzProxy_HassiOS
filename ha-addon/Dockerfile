@@ -1,16 +1,16 @@
-# Home Assistant builds this with only the ha-addon/ folder as context,
-# so the application source is downloaded from GitHub.
+# Self-contained build: the application source is part of this app folder
+# (ha-addon/app), so Home Assistant needs nothing but this repository and
+# PyPI for the pinned dependencies.
 # The base image is fixed here on purpose: Home Assistant may pass its own
-# Alpine base image (without Python) as BUILD_FROM and ignore build.yaml.
+# Alpine base image (without Python) as BUILD_FROM.
 FROM python:3.11-slim
 
-ARG QOBUZ_PROXY_REF=main
-# BUILD_VERSION (set by Home Assistant) is echoed so that every app version
-# re-downloads the source instead of reusing a cached layer.
-ARG BUILD_VERSION=dev
-RUN echo "Building QobuzProxy app ${BUILD_VERSION} from ${QOBUZ_PROXY_REF}" \
-    && pip install --no-cache-dir \
-    "qobuz-proxy @ https://github.com/5treamer/qobuz-proxy/archive/${QOBUZ_PROXY_REF}.tar.gz"
+COPY app /app
+
+# Dependencies are pinned to exact versions with hashes (exported from
+# uv.lock); the app itself is installed without pulling anything else.
+RUN pip install --no-cache-dir --require-hashes -r /app/requirements.txt \
+    && pip install --no-cache-dir --no-deps --no-build-isolation /app
 
 # Home Assistant mounts the app's persistent storage at /data:
 # config.yaml (speakers) and the Qobuz credential cache live there.
