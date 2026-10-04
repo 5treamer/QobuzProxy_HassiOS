@@ -1,0 +1,27 @@
+name: QobuzProxy
+version: "1.7.6-ha4"
+slug: qobuz_proxy
+description: Qobuz Connect speaker for DLNA renderers (Sonos, HEOS, upmpdcli, ...)
+url: https://github.com/5treamer/qobuz-proxy
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+# mDNS discovery by the Qobuz app needs the host network.
+host_network: true
+webui: "http://[HOST]:[PORT:8689]/"
+# Ingress shows the web UI inside Home Assistant and enables the
+# "Show in sidebar" switch. The UI honors the X-Ingress-Path prefix.
+ingress: true
+ingress_port: 8689
+panel_icon: mdi:music-circle
+panel_title: QobuzProxy
+ports:
+  8689/tcp: 8689
+ports_description:
+  8689/tcp: Web UI and Qobuz Connect discovery (fixed with host network)
+options:
+  log_level: info
+schema:
+  log_level: list(debug|info|warning|error)
